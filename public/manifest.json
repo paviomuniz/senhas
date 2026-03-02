@@ -1,0 +1,32 @@
+{
+    "manifest_version": 3,
+    "name": "Senhas Password Manager",
+    "version": "1.0.0",
+    "description": "Secure, zero-knowledge password manager powered by Supabase.",
+    "permissions": [
+        "storage",
+        "identity",
+        "activeTab",
+        "clipboardWrite"
+    ],
+    "action": {
+        "default_popup": "index.html"
+    },
+    "background": {
+        "service_worker": "src/background.ts",
+        "type": "module"
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "<all_urls>"
+            ],
+            "js": [
+                "src/content.ts"
+            ]
+        }
+    ],
+    "host_permissions": [
+        "https://*.supabase.co/*"
+    ]
+}
